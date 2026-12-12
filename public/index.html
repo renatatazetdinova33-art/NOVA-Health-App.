@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#130d22">
+  <title>NOVA — Health Assistant</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 18px;
+      background: #130d22;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header { margin-bottom: 28px; }
+    .logo { color: #bd91ff; font-size: 30px; font-weight: bold; }
+    .subtitle { color: #b9accb; margin-top: 8px; }
+    h2 { font-size: 21px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+    .card {
+      min-height: 120px;
+      padding: 17px;
+      border-radius: 18px;
+      background: #25183b;
+      border: 1px solid #493366;
+      color: white;
+      text-align: left;
+      font-size: 15px;
+    }
+    .card span { display: block; font-size: 25px; margin-bottom: 13px; }
+    button { cursor: pointer; }
+    .welcome {
+      background: linear-gradient(135deg,#59358b,#9b60dc);
+      padding: 22px;
+      border-radius: 20px;
+      margin-bottom: 25px;
+    }
+    .welcome p { color: #f0e6ff; }
+    footer { color: #a99bb9; text-align: center; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">✦ NOVA</div>
+    <div class="subtitle">Your personal health assistant</div>
+  </header>
+
+  <section class="welcome">
+    <h2>Добро пожаловать в NOVA 💜</h2>
+    <p>Забота о здоровье начинается здесь.</p>
+  </section>
+
+  <h2>Главное меню</h2>
+  <main class="grid" id="menu"></main>
+
+  <footer>NOVA Health Assistant · 2026</footer>
+
+  <script>
+    const tabs = [
+      ["🏠", "Главная"],
+      ["🤖", "AI-помощник"],
+      ["🩺", "Запись к врачу"],
+      ["💊", "Напоминания"],
+      ["🌸", "Женское здоровье"],
+      ["💜", "Мониторинг здоровья"],
+      ["🐾", "Ветеринарные клиники"],
+      ["⚙️", "Профиль"]
+    ];
+
+    const menu = document.getElementById("menu");
+
+    tabs.forEach(([icon, name]) => {
+      const button = document.createElement("button");
+      button.className = "card";
+      const emoji = document.createElement("span");
+      emoji.textContent = icon;
+      const label = document.createElement("div");
+      label.textContent = name;
+      button.append(emoji, label);
+      button.addEventListener("click", () => {
+        alert(name + " — раздел NOVA");
+      });
+      menu.appendChild(button);
+    });
+  </script>
+</body>
+</html>
